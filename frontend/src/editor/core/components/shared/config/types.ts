@@ -52,6 +52,8 @@ export const VALID_NAV_KEYS = [
   "about",
   "payg",
   "account-link",
+  // ViddePDF desktop: log in with MTN-reg so the settings follow the account.
+  "mtnAccount",
   // Server administration moved off the processor's own nav (see
   // portalSettingsSections).
   "users",

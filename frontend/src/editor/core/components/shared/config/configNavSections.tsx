@@ -6,6 +6,7 @@ import PreferencesSection, {
 } from "@editor/components/shared/config/configSections/preferences/PreferencesSection";
 import AboutSection from "@editor/components/shared/config/configSections/AboutSection";
 import FeedbackSection from "@editor/components/shared/config/configSections/FeedbackSection";
+import AccountSection, { viddeKonto } from "@editor/components/shared/config/configSections/AccountSection";
 import { useFeedback } from "@editor/hooks/useFeedback";
 import type {
   ConfigNavItem,
@@ -107,6 +108,23 @@ export const useConfigNavSections = (
 
   const sections: ConfigNavSection[] = [
     createPreferencesNavSection(t),
+    ...(viddeKonto()
+      ? [
+          {
+            id: "account",
+            title: t("settings.account.title", "Account"),
+            items: [
+              {
+                key: "mtnAccount" as const,
+                label: t("settings.account.label", "MTN-reg login"),
+                description: t("settings.account.description", "Log in so ViddePDF remembers your settings on every PC."),
+                icon: "circle-user" as const,
+                component: <AccountSection />,
+              },
+            ],
+          },
+        ]
+      : []),
     // Reference material: read once and rarely revisited, so it is one page
     // rather than four rows you have to open in turn.
     {

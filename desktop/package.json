@@ -27,6 +27,7 @@
     "files": [
       "main.js",
       "oppdatering.js",
+      "konto.js",
       "preload.js",
       "splash.html",
       "ikon.png",

@@ -1,5 +1,6 @@
 // ViddePDF desktop shell: starts the bundled PDF engine (Java) on a free loopback port and shows it in a window.
-// Everything runs locally; the only outbound calls are update checks against GitHub Releases (update dialog + oppdatering.js).
+// Everything runs locally; the only outbound calls are update checks against GitHub Releases (update dialog + oppdatering.js)
+// and, once the user logs in with MTN-reg, the settings kept on that account (konto.js).
 const { app, BrowserWindow, shell, dialog, ipcMain } = require("electron");
 const { spawn } = require("child_process");
 const path = require("path");
@@ -7,6 +8,7 @@ const fs = require("fs");
 const net = require("net");
 const http = require("http");
 const { settOppOppdatering } = require("./oppdatering");
+const { forberedKonto } = require("./konto");
 
 // Settings, measurement groups and the file library live in the userData folder. Installs from before the
 // rename keep running under the old internal name so that folder (and the keyring entry) stays the same.
@@ -142,6 +144,7 @@ app.whenReady().then(async () => {
   settOppOppdatering(() => vindu, stoppMotor);
   splash = new BrowserWindow({ width: 420, height: 320, frame: false, resizable: false, show: true, backgroundColor: "#161925", icon: IKON });
   splash.loadFile(path.join(__dirname, "splash.html"));
+  const konto = forberedKonto(() => vindu);
   const ok = await startMotor();
   if (!ok) {
     if (!avslutter) dialog.showErrorBox("ViddePDF", `PDF-motoren startet ikke. Se loggen i ${path.join(dataMappe(), "nordpdf.log")}`);
@@ -191,6 +194,7 @@ app.whenReady().then(async () => {
   vindu.on("closed", () => {
     vindu = null;
   });
+  await konto;
   await vindu.loadURL(`http://127.0.0.1:${port}/`);
 });
 
