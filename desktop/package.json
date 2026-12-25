@@ -77,7 +77,12 @@
       "vendor": "ViddePDF"
     },
     "deb": {
-      "packageName": "nordpdf"
+      "packageName": "viddepdf",
+      "fpm": [
+        "--replaces=nordpdf",
+        "--conflicts=nordpdf",
+        "--provides=nordpdf"
+      ]
     },
     "win": {
       "target": [

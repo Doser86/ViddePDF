@@ -37,7 +37,10 @@ StartupWMClass=ViddePDF
 DESK
 STR=$(du -sk "$ROT/opt" | cut -f1)
 cat > "$ROT/DEBIAN/control" <<CTRL
-Package: nordpdf
+Package: viddepdf
+Conflicts: nordpdf
+Replaces: nordpdf
+Provides: nordpdf
 Version: $VERSJON
 Architecture: amd64
 Maintainer: ViddePDF <nordpdf@mtn-reg.no>
@@ -63,6 +66,6 @@ POST
 chmod 755 "$ROT/DEBIAN/postinst"
 echo "== Pakker .deb …"
 mkdir -p "$ROT/usr/share/doc/nordpdf" && cp LICENSE "$ROT/usr/share/doc/nordpdf/copyright"  # MIT krever at lisensteksten følger med
-dpkg-deb --root-owner-group --build "$ROT" "$HOME/Nedlastinger/nordpdf_${VERSJON}_amd64.deb" >/dev/null
-ls -lh "$HOME/Nedlastinger/nordpdf_${VERSJON}_amd64.deb"
-echo "=== FERDIG. Installer med:  sudo apt install ~/Nedlastinger/nordpdf_${VERSJON}_amd64.deb"
+dpkg-deb --root-owner-group --build "$ROT" "$HOME/Nedlastinger/viddepdf_${VERSJON}_amd64.deb" >/dev/null
+ls -lh "$HOME/Nedlastinger/viddepdf_${VERSJON}_amd64.deb"
+echo "=== FERDIG. Installer med:  sudo apt install ~/Nedlastinger/viddepdf_${VERSJON}_amd64.deb"
