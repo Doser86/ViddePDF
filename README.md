@@ -5,14 +5,17 @@
 <h1 align="center">ViddePDF</h1>
 <p align="center"><b>Free, private PDF tool with measurement in drawings.</b><br>For Windows, Mac and Linux.</p>
 
+<!-- nedlasting -->
 <p align="center">
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Apple silicon"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Intel"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Download%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux (.deb)"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/latest"><img src="https://img.shields.io/badge/Fedora-Download%20.rpm-6366f1?style=for-the-badge&logo=fedora&logoColor=white" alt="Fedora (.rpm)"></a>
-  <a href="https://github.com/Doser86/ViddePDF/releases/latest"><img src="https://img.shields.io/badge/Bazzite-Download%20Flatpak-8b5cf6?style=for-the-badge&logo=flatpak&logoColor=white" alt="Bazzite and Fedora Atomic (Flatpak)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-win-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Mac (Apple silicon)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Mac (Intel)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-linux-amd64.deb"><img src="https://img.shields.io/badge/Ubuntu%20·%20Debian%20·%20Mint-Download%20.deb-6366f1?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Linux (.deb)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-linux-x86_64.rpm"><img src="https://img.shields.io/badge/Fedora-Download%20.rpm-6366f1?style=for-the-badge&logo=fedora&logoColor=white" alt="Fedora (.rpm)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-x86_64.flatpak"><img src="https://img.shields.io/badge/Bazzite-Download%20Flatpak-8b5cf6?style=for-the-badge&logo=flatpak&logoColor=white" alt="Bazzite / Fedora Atomic (Flatpak)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.1/ViddePDF-0.8.1-linux-x86_64.AppImage"><img src="https://img.shields.io/badge/Linux-Download%20AppImage-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Linux (AppImage)"></a>
 </p>
+<!-- /nedlasting -->
 <p align="center"><sub>Version 0.8.1 · <a href="https://github.com/Doser86/ViddePDF/releases/latest">What's new</a> · <a href="https://github.com/Doser86/ViddePDF/releases">All versions</a> · <a href="#installation">Installation</a></sub></p>
 
 ![ViddePDF – measuring in a drawing](docs/skjermbilder/maling.png)
