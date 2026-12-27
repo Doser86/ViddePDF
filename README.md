@@ -10,6 +10,8 @@
   <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.0/ViddePDF-0.8.0-mac-arm64.dmg"><img src="https://img.shields.io/badge/Mac%20M1–M4-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Apple silicon"></a>
   <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.0/ViddePDF-0.8.0-mac-x64.dmg"><img src="https://img.shields.io/badge/Mac%20Intel-Download%20.dmg-8b5cf6?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac with Intel"></a>
   <a href="https://github.com/Doser86/ViddePDF/releases/download/v0.8.0/ViddePDF-0.8.0-linux-amd64.deb"><img src="https://img.shields.io/badge/Linux-Download%20.deb-6366f1?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux (.deb)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/latest"><img src="https://img.shields.io/badge/Fedora-Download%20.rpm-6366f1?style=for-the-badge&logo=fedora&logoColor=white" alt="Fedora (.rpm)"></a>
+  <a href="https://github.com/Doser86/ViddePDF/releases/latest"><img src="https://img.shields.io/badge/Bazzite-Download%20Flatpak-8b5cf6?style=for-the-badge&logo=flatpak&logoColor=white" alt="Bazzite and Fedora Atomic (Flatpak)"></a>
 </p>
 <p align="center"><sub>Version 0.8.0 · <a href="https://github.com/Doser86/ViddePDF/releases/latest">What's new</a> · <a href="https://github.com/Doser86/ViddePDF/releases">All versions</a> · <a href="#installation">Installation</a></sub></p>
 
@@ -37,7 +39,7 @@
 ## Updates
 
 ViddePDF checks for new versions when it starts and shows what is new.
-On Windows and Linux the update installs with **Install now**. On Mac the download page opens and you install it as usual.
+On Windows and Linux (.deb, .rpm, AppImage) the update installs with **Install now**; the Flatpak version updates through Discover. On Mac the download page opens and you install it as usual.
 
 ## Installation
 
@@ -45,7 +47,10 @@ On Windows and Linux the update installs with **Install now**. On Mac the downlo
 |---|---|
 | **Windows** | Run the `.exe` file. The first time, SmartScreen may say "Windows protected your PC": choose **More info** → **Run anyway**. |
 | **Mac** | Open the `.dmg` file and drag ViddePDF to **Applications**. First start: right-click ViddePDF → **Open** → **Open**. Choose M1–M4 for newer Macs, Intel for older ones. |
-| **Linux** | Double-click the `.deb` file (Ubuntu, Zorin, Mint, Debian, Pop!_OS) and choose **Install**. |
+| **Linux – Ubuntu, Debian, Zorin, Mint, Pop!_OS** | Double-click the `.deb` file and choose **Install** (or `sudo apt install ./ViddePDF-*.deb`). |
+| **Linux – Fedora** | `sudo dnf install ./ViddePDF-*.rpm` |
+| **Linux – Bazzite, Fedora Atomic (Silverblue, Kinoite)** | Recommended: the `.flatpak` file – double-click it (Discover) or `flatpak install --user ./ViddePDF-*.flatpak`. Settings, logins and projects are shared with the other packages. |
+| **Linux – other** | The `.AppImage` file: `chmod +x ViddePDF-*.AppImage` and start it. If it says *libfuse.so.2* is missing, start it with `--appimage-extract-and-run`. |
 
 ## License
 

@@ -75,7 +75,7 @@ jobs:
         include:
           - os: ubuntu-latest
             navn: Linux
-            flagg: --linux deb --x64
+            flagg: --linux deb rpm AppImage --x64
           - os: windows-latest
             navn: Windows
             flagg: --win nsis --x64
@@ -114,12 +114,25 @@ jobs:
         run: |
           MODULER=$(java --list-modules | tr -d '\r' | sed 's/@.*//' | grep -v -E '^(jdk\.incubator|jdk\.jlink$|jdk\.jpackage$)' | paste -sd, -)
           jlink --add-modules "$MODULER" --strip-debug --no-man-pages --no-header-files --compress zip-6 --output desktop-bygg/jre
+      - name: rpmbuild (for .rpm)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rpm
       - name: Lag installasjonsfil
         working-directory: desktop
         run: |
           npm ci --no-audit --no-fund
           npm version "${TAG#v}" --no-git-tag-version --allow-same-version
           npx electron-builder ${{ matrix.flagg }} --publish never
+      - name: Flatpak-oppskrift (fra linux-unpacked)
+        if: runner.os == 'Linux'
+        working-directory: desktop
+        run: |
+          command -v convert >/dev/null || command -v magick >/dev/null || sudo apt-get install -y -qq imagemagick
+          node ../linux/flatpak.cjs --app . --unpacked dist/linux-unpacked --ut flatpak-bygg
+          tar -C flatpak-bygg -cf flatpak-bygg.tar .
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with: { name: flatpak-bygg, path: desktop/flatpak-bygg.tar, retention-days: 3 }
       - name: Legg filene på utgivelsen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -132,8 +145,48 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" desktop-bygg/ViddePDF.jar --clobber --repo "$GITHUB_REPOSITORY"
 
-  readme:
+  # Flatpak (foretrukket på Bazzite/Fedora Atomic): samme program som .deb/.rpm/AppImage, bygget fra linux-unpacked.
+  flatpak:
     needs: pakke
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
+      options: --privileged
+    outputs:
+      ver: ${{ steps.v.outputs.ver }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: flatpak-bygg }
+      - id: v
+        run: |
+          mkdir fp && tar -C fp -xf flatpak-bygg.tar
+          echo "id=$(cat fp/id.txt)" >> "$GITHUB_OUTPUT"
+          echo "ver=$(sed -n 's/^# Laget av .* ViddePDF \([^ ]*\) .*/\1/p' fp/*.yml | head -1)" >> "$GITHUB_OUTPUT"
+      - uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
+        with:
+          manifest-path: fp/${{ steps.v.outputs.id }}.yml
+          bundle: ViddePDF-${{ steps.v.outputs.ver }}-x86_64.flatpak
+          cache: false
+          upload-artifact: true
+  flatpak-publiser:
+    needs: flatpak
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "ViddePDF-*"
+          merge-multiple: true
+          path: fp
+      - name: Legg Flatpak-fila på utgivelsen
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ls -la fp
+          gh release upload "${{ env.TAG }}" fp/*.flatpak --clobber -R "${{ github.repository }}"
+
+  readme:
+    needs: [pakke, flatpak-publiser]
+    if: ${{ !cancelled() && needs.pakke.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

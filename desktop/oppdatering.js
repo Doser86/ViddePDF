@@ -1,11 +1,14 @@
 // Updates: the app's own update dialog (frontend UpdateStartupPopup) finds new versions on GitHub Releases
 // (Doser86/ViddePDF) and shows what is new. This file lets that dialog download and install through
-// electron-updater. Windows and Linux (.deb) install in place; macOS only gets the download page, because
-// Squirrel.Mac refuses to install updates into an unsigned app.
+// electron-updater. Windows and Linux (.deb, .rpm, AppImage) install in place; macOS only gets the download page, because
+// Squirrel.Mac refuses to install updates into an unsigned app. Flatpak updates through the software centre (the dialog
+// offers the download page), and image-based Fedora (Bazzite, Silverblue) cannot install .rpm files in place.
 const { app, ipcMain } = require("electron");
 const { autoUpdater } = require("electron-updater");
+const linux = require("./linuxpakke");
 
-const KAN_INSTALLERE = process.platform !== "darwin";
+const LINUX = linux.format();
+const KAN_INSTALLERE = process.platform !== "darwin" && LINUX !== "flatpak" && !(LINUX === "rpm" && linux.bildebasert());
 
 /**
  * Registers the IPC handlers used by preload.js. Errors are returned as false, never thrown:

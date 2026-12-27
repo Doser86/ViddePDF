@@ -184,13 +184,19 @@ app.whenReady().then(async () => {
       if (/^https?:/.test(url)) shell.openExternal(url);
     }
   });
-  vindu.once("ready-to-show", () => {
+  const visVindu = () => {
+    if (!vindu || vindu.isDestroyed() || vindu.isVisible()) return;
     vindu.show();
     if (splash) {
       splash.destroy();
       splash = null;
     }
-  });
+  };
+  vindu.once("ready-to-show", visVindu);
+  // Some Wayland/GPU combinations never send ready-to-show; the window is shown once the page has loaded anyway,
+  // and at the latest after 20 s, so ViddePDF never sits running without a window.
+  vindu.webContents.once("did-finish-load", () => setTimeout(visVindu, 1500));
+  setTimeout(visVindu, 20000);
   vindu.on("closed", () => {
     vindu = null;
   });
